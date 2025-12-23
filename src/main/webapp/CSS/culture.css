@@ -1,0 +1,100 @@
+/* CSS/culture.css */
+
+body {
+    font-family: 'Comic Neue', sans-serif;
+    background-color: #FFF8E7; /* light warm festive background */
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+h1 {
+    color: #D35400; /* deep orange, festive tone */
+    margin-bottom: 30px;
+}
+
+.search-bar {
+    margin-bottom: 30px;
+}
+
+.search-bar select {
+    padding: 10px 15px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+.search-bar button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    background-color: #F39C12; /* festive amber/orange */
+    color: #fff;
+    cursor: pointer;
+    margin-left: 10px;
+    transition: all 0.3s ease;
+}
+
+.search-bar button:hover {
+    background-color: #E67E22; /* darker orange on hover */
+}
+
+.card {
+    background-color: #FFF3E0; /* light warm card background */
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px auto;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    text-align: left;
+    max-width: 800px;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img.festival-img {
+    width: 100%;
+    max-height: 400px; /* bigger image container */
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    color: #D35400; /* match heading color */
+    margin: 10px 0;
+}
+
+.card p {
+    color: #555;
+    line-height: 1.5;
+    margin: 5px 0;
+}
+
+.back-btn {
+    margin-top: 30px;
+}
+
+.back-btn a {
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    background-color: #F39C12; /* amber/orange */
+    color: #fff;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.back-btn a:hover {
+    background-color: #E67E22;
+}

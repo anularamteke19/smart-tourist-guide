@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register | WanderSphere</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #e0f7fa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 40px;
+        }
+
+        .title-box {
+            text-align: center;
+            color: #004d40;
+            margin-bottom: 20px;
+        }
+
+        .title-box h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .title-box p {
+            font-size: 15px;
+            margin-top: 6px;
+            color: #ff4081;
+            font-weight: 700;
+        }
+
+        .form-container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 18px;
+            width: 380px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #00695c;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-top: 10px;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #b2dfdb;
+            border-radius: 8px;
+            margin-top: 5px;
+            margin-bottom: 12px;
+            outline: none;
+            font-size: 14px;
+            background-color: #f1fdfb;
+        }
+
+        .rules {
+            font-size: 13px;
+            padding: 10px;
+            background: #e0f2f1;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .rules ul {
+            padding-left: 20px;
+            list-style-type: none;
+        }
+
+        .rules li {
+            margin: 5px 0;
+            display: flex;
+            align-items: center;
+            color: #f44336;
+        }
+
+        .rules li::before {
+            content: "❌";
+            margin-right: 8px;
+        }
+
+        .rules .valid {
+            color: #4caf50;
+        }
+
+        .rules .valid::before {
+            content: "✅";
+            color: #4caf50;
+        }
+
+        button {
+            background-color: #00bcd4;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            padding: 12px;
+            width: 100%;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #008ba3;
+        }
+
+        @media screen and (max-width: 420px) {
+            .form-container { width: 90%; }
+            .title-box h1 { font-size: 26px; }
+            .title-box p { font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="title-box">
+        <h1>🌍 WanderSphere</h1>
+        <p>✨ <span style="color:#00695c;">Discover More.</span> <span style="color:#ff6f00;">Wander Smarter.</span> ✨</p>
+    </div>
+
+    <div class="form-container">
+        <h2>📝 Create Your Account</h2>
+        <form action="RegisterServlet" method="post">
+            <label>👦 Username:</label>
+            <input type="text" name="username" required>
+
+            <label>🔐 Password:</label>
+            <input type="password" name="password" id="password" required onkeyup="validatePassword()">
+            
+            <div class="rules">
+                <strong>Password must have:</strong>
+                <ul>
+                    <li id="length">At least 8 characters</li>
+                    <li id="uppercase">1 uppercase letter</li>
+                    <li id="special">1 special character</li>
+                    <li id="numeric">1 number</li>
+                </ul>
+            </div>
+
+            <label>📱 Phone Number:</label>
+            <input type="text" name="phone" required>
+
+            <label>🧑‍💼 User Type:</label>
+            <select name="usertype" required>
+                <option value="">-- Choose User Type --</option>
+                <option value="user">User</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <button type="submit">🎉 Register Now</button>
+        </form>
+    </div>
+
+    <script>
+        function validatePassword() {
+            const password = document.getElementById("password").value;
+
+            const lengthCheck = password.length >= 8;
+            const uppercaseCheck = /[A-Z]/.test(password);
+            const specialCheck = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+            const numericCheck = /[0-9]/.test(password);
+
+            document.getElementById("length").classList.toggle("valid", lengthCheck);
+            document.getElementById("uppercase").classList.toggle("valid", uppercaseCheck);
+            document.getElementById("special").classList.toggle("valid", specialCheck);
+            document.getElementById("numeric").classList.toggle("valid", numericCheck);
+        }
+    </script>
+</body>
+</html>

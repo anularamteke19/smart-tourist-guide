@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WanderSphere | Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+    background: url('images/india _.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+        
+
+        .container {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            color: #fff;
+            background-color: rgba(0, 0, 0, 0.35); /* soft dark transparent layer for readability */
+        }
+
+        .title {
+            font-size: 30px;
+            color: #f0f0f0;
+            font-weight: 400;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .headline {
+            font-size: 38px;
+            font-weight: 600;
+            color: #ffffff;
+            text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.7);
+            margin-bottom: 20px;
+        }
+
+        .subtext {
+            font-size: 16px;
+            font-style: italic;
+            color: #f5f5f5;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+            margin-bottom: 30px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .btn-group a {
+            padding: 12px 24px;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #333;
+            border-radius: 10px;
+            font-weight: 500;
+            font-size: 15px;
+            text-decoration: none;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-group a:hover {
+            background-color: #0288d1;
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        footer {
+            position: absolute;
+            bottom: 12px;
+            width: 100%;
+            text-align: center;
+            font-size: 12px;
+            color: #f1f1f1;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="title">🌍 WanderSphere</div>
+        <div class="headline">Your Virtual Travel Assistant</div>
+        <div class="subtext">Explore India like never before ✨ | Travel. Discover. Enjoy.</div>
+
+        <div class="btn-group">
+    <a href="tourism.jsp">🏞️ Tourist Spots</a>
+    <a href="translator.jsp">🌐 Language Translator</a>
+    <a href="itineraryPlanner.jsp">🧭 Itinerary Planner</a>
+    <a href="localMarkets.jsp">🛍️ Local Markets</a>
+    <a href="CultureFestServlet">🎭 Culture and Festivals</a>
+    <a href="WeatherInfoServlet" class="menu-btn">🌦 Weather Info</a>
+    <a href="map.jsp">🗺️ City Map</a>
+    <a href="chat.html">💬 Tourist Chat Bot</a>
+</div>
+        
+    </div>
+
+    <footer>
+        Made with ❤️ for India | Smart Tourist Guide © 2025
+    </footer>
+
+</body>
+</html>

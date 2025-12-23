@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | WanderSphere</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #e0f7fa;
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: flex-start;
+            padding-top: 40px;
+        }
+        .title-box {
+            text-align: center; color: #004d40;
+            margin-bottom: 20px; max-width: 100%;
+            word-wrap: break-word;
+        }
+        .title-box h1 { font-size: 32px; font-weight: 700; margin: 0; line-height: 1.2; }
+        .title-box p { font-size: 15px; margin-top: 6px; color: #ff4081; font-weight: 700; letter-spacing: 0.5px; }
+        .form-container {
+            background: #ffffff; padding: 30px; border-radius: 18px;
+            width: 380px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        h2 { margin-bottom: 20px; color: #00695c; text-align: center; font-size: 22px; }
+        label { display: block; font-weight: 600; margin-top: 10px; color: #333; }
+        input, select {
+            width: 100%; padding: 10px;
+            border: 2px solid #b2dfdb; border-radius: 8px;
+            margin-top: 5px; margin-bottom: 12px; outline: none;
+            font-size: 14px; background-color: #f1fdfb;
+        }
+        button {
+            background-color: #00bcd4; border: none; border-radius: 10px;
+            color: white; padding: 12px; width: 100%; cursor: pointer;
+            font-size: 15px; font-weight: bold; transition: background 0.3s ease;
+        }
+        button:hover { background-color: #008ba3; }
+        .extra-link { text-align: center; margin-top: 10px; font-size: 13px; }
+        .extra-link a { color: #00695c; text-decoration: none; font-weight: 600; }
+        .extra-link a:hover { text-decoration: underline; }
+        @media screen and (max-width: 420px) {
+            .form-container { width: 90%; }
+            .title-box h1 { font-size: 26px; }
+            .title-box p { font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="title-box">
+        <h1>🌍 <span style="color: #00796b;">WanderSphere</span></h1>
+        <p>✨ <span style="color:#00695c;">Discover More.</span> <span style="color:#ff6f00;">Wander Smarter.</span> ✨</p>
+    </div>
+
+    <div class="form-container">
+        <h2>🔐 Welcome Back Explorer!</h2>
+        <!-- After successful login, LoginServlet should redirect to tripPlanner.jsp -->
+        <form action="LoginServlet" method="post">
+            <label>📱 Phone Number:</label>
+            <input type="text" name="phone" required>
+
+            <label>🔑 Password:</label>
+            <input type="password" name="password" required>
+
+            <label>🧑‍💼 User Type:</label>
+            <select name="usertype" required>
+                <option value="">-- Choose User Type --</option>
+                <option value="user">User</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <button type="submit"> Login</button>
+
+            <div class="extra-link">
+                👶 New to WanderSphere? <a href="register.html">Register Here</a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Tourist Guide Chat</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+
+        body {
+            font-family: "Comic Neue", cursive;
+            background: #e8f3ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .chat-container {
+            width: 60%;
+            margin: auto;
+            margin-top: 40px;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+        }
+
+        #chatArea {
+            height: 400px;
+            overflow-y: auto;
+            border: 1px solid #cbd5e1;
+            padding: 10px;
+            border-radius: 10px;
+            background: #f9fbff;
+        }
+
+        .user-msg {
+            background: #bde0fe;
+            padding: 10px;
+            margin: 8px;
+            border-radius: 10px;
+            width: fit-content;
+            max-width: 80%;
+            text-align: left;
+            align-self: flex-end;
+            margin-left: auto;
+        }
+
+        .bot-msg {
+            background: #ffddd2;
+            padding: 10px;
+            margin: 8px;
+            border-radius: 10px;
+            width: fit-content;
+            max-width: 80%;
+            text-align: left;
+        }
+
+        input {
+            width: 70%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #1d3557;
+            font-size: 18px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border:none;
+            background:#1d3557;
+            color:white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .menu {
+            margin-bottom: 15px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            background: #457b9d;
+            color: white;
+            padding: 7px 12px;
+            margin: 5px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .place-image {
+            width: 200px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="chat-container">
+    <h2 style="text-align:center;color:#1d3557;">Tourist Guide Chat</h2>
+
+    <div class="menu">
+        <a href="translator.jsp">Language Translator</a>
+        <a href="itineraryPlanner.jsp">Itinerary Planner</a>
+        <a href="localMarkets.jsp">Local Markets</a>
+        <a href="CultureFestServlet">Culture and Festivals</a>
+        <a href="WeatherInfoServlet">Weather Info</a>
+        <a href="map.jsp">City Map</a>
+    </div>
+
+    <div id="chatArea"></div>
+    <br>
+
+    <input type="text" id="userInput" placeholder="Type or speak...">
+    <button onclick="sendMessage()">Send</button>
+    <button onclick="startVoice()">Speak</button>
+</div>
+
+<script>
+    function sendMessage() {
+        let text = document.getElementById("userInput").value;
+        if (text.trim() === "") return;
+
+        addUserMessage(text);
+
+        fetch("ChatServlet", {
+            method: "POST",
+            headers: {"Content-Type":"application/json"},
+            body: JSON.stringify({query: text})
+        })
+        .then(res => res.json())
+        .then(data => {
+            addBotMessage(data.reply);
+            document.getElementById("userInput").value = "";
+        });
+    }
+
+    function startVoice() {
+        let rec = new(window.SpeechRecognition || window.webkitSpeechRecognition)();
+        rec.lang = "en-IN";
+        rec.start();
+        rec.onresult = function(event) {
+            document.getElementById("userInput").value = event.results[0][0].transcript;
+        };
+    }
+
+    function addUserMessage(msg) {
+        document.getElementById("chatArea").innerHTML += "<div class='user-msg'>" + msg + "</div>";
+        scrollToBottom();
+    }
+
+    function addBotMessage(msg) {
+        document.getElementById("chatArea").innerHTML += "<div class='bot-msg'>" + msg + "</div>";
+        scrollToBottom();
+    }
+
+    function scrollToBottom() {
+        let chat = document.getElementById("chatArea");
+        chat.scrollTop = chat.scrollHeight;
+    }
+</script>
+
+</body>
+</html>
